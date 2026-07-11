@@ -1,0 +1,298 @@
+:root {
+  --bg: #0D0D0D;
+  --bg-deep: #020305;
+  --text: #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --accent: #A3E635;
+  --accent-dark: #7CB92A;
+  --card-bg: #16181B;
+  --border: #26292E;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+h1, h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  padding: 56px 0 32px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.subhead {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin: 16px auto 0;
+  max-width: 480px;
+}
+
+/* Calculator */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.calc-card, .result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field:last-of-type {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+input[type="number"] {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 14px;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 4px;
+}
+
+.range-value {
+  text-align: right;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--bg-deep);
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 16px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-whatsapp {
+  margin-top: 4px;
+}
+
+/* Result */
+.result-card {
+  text-align: center;
+}
+
+.result-lead {
+  color: var(--text-secondary);
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+.result-figure {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.result-grid > div {
+  background: var(--bg-deep);
+  border-radius: 10px;
+  padding: 14px 8px;
+}
+
+.result-label {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin: 0 0 4px;
+}
+
+.result-sub {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.result-sub--accent {
+  color: var(--accent);
+}
+
+.result-note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 20px;
+}
+
+.disclaimer {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin: 12px 0 0;
+}
+
+/* Why section */
+.why {
+  margin-top: 64px;
+}
+
+.why h2 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.why-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.why-list li {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.why-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.why-text {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* Final CTA */
+.final-cta {
+  margin-top: 64px;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.final-cta h2 {
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.footer a {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 40px 0 24px;
+  }
+  .result-figure {
+    font-size: 2.25rem;
+  }
+}
