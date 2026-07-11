@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculateur : combien Uber et Bolt te prennent chaque mois | Driverise</title>
-<meta name="description" content="3 chiffres, 30 secondes. Découvre combien les plateformes VTC te prennent réellement chaque mois et ce que tu pourrais garder en travaillant en direct.">
+<meta name="description" content="Deux chiffres d'une course récente, et tu sais exactement ce que les commissions te coûtent par semaine, par mois et par an.">
 <meta property="og:title" content="Combien Uber et Bolt te prennent-ils chaque mois ?">
 <meta property="og:description" content="Calcule ton vrai manque à gagner face aux plateformes en 30 secondes.">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,51 +20,69 @@
 <main class="page">
 
   <section class="hero">
-    <p class="eyebrow">Driverise · Transport privé</p>
-    <h1>Combien Uber et Bolt te prennent-ils <span class="accent">vraiment</span> chaque mois&nbsp;?</h1>
-    <p class="subhead">3 chiffres, 30 secondes. Découvre ton manque à gagner face aux plateformes, et ce que tu pourrais garder en travaillant en direct.</p>
+    <div class="hero-bg" style="background-image: url('assets/hero-bg.png');"></div>
+    <div class="hero-content container">
+      <header class="header">
+        <img src="assets/logo-horizontal-driverise.png" alt="Driverise" class="logo">
+      </header>
+      <p class="eyebrow">Transport privé</p>
+      <h1>Combien Uber et Bolt te prennent <span class="accent-red">vraiment</span> chaque mois&nbsp;?</h1>
+      <p class="subhead">Deux chiffres d'une course récente. 30 secondes pour connaître ton vrai manque à gagner face aux plateformes.</p>
+    </div>
   </section>
 
-  <section class="calculator" aria-label="Calculateur de manque à gagner">
+  <section class="calculator container" aria-label="Calculateur de manque à gagner">
     <div class="calc-card">
 
       <div class="field">
-        <label for="courses">Courses par semaine</label>
-        <input type="number" id="courses" min="1" max="200" value="40" inputmode="numeric">
+        <label for="prix">Prix payé par le client (dernière course)</label>
+        <div class="input-suffix">
+          <input type="number" id="prix" min="0" step="0.5" placeholder="22" inputmode="decimal">
+          <span>€</span>
+        </div>
       </div>
 
       <div class="field">
-        <label for="tarif">Tarif moyen par course (€)</label>
-        <input type="number" id="tarif" min="1" max="200" value="18" step="0.5" inputmode="decimal">
+        <label for="net">Ce que tu as reçu, net</label>
+        <div class="input-suffix">
+          <input type="number" id="net" min="0" step="0.5" placeholder="16,50" inputmode="decimal">
+          <span>€</span>
+        </div>
+        <p class="field-hint">Les deux montants affichés sur ton appli, pour la même course.</p>
       </div>
 
       <div class="field">
-        <label for="commission">Commission de la plateforme (%)</label>
-        <input type="range" id="commission" min="10" max="35" value="25" step="1">
-        <div class="range-value"><span id="commission-value">25</span>%</div>
+        <label for="courses">Courses par semaine, environ</label>
+        <input type="number" id="courses" min="1" max="200" placeholder="40" inputmode="numeric">
       </div>
 
       <button id="calculer" class="btn-primary btn-block">Calculer mon manque à gagner</button>
+      <p class="error-message" id="error-message" hidden>Remplis les trois champs pour lancer le calcul.</p>
     </div>
 
     <div class="result-card" id="result" hidden>
-      <p class="result-lead">Chaque semaine, la plateforme te prend environ</p>
-      <p class="result-figure"><span id="perte-hebdo">0</span> €</p>
+      <p class="result-lead">Sur cette course, la plateforme t'a pris</p>
+      <p class="result-figure"><span class="accent-red" id="perte-course">0</span> € <span class="result-pct">(<span id="perte-pct">0</span>%)</span></p>
 
+      <p class="result-lead result-lead--spaced">Ce que ça représente</p>
       <div class="result-grid">
         <div>
+          <p class="result-label">Par semaine</p>
+          <p class="result-sub"><span class="accent-red" id="perte-semaine">0</span> €</p>
+        </div>
+        <div>
           <p class="result-label">Par mois</p>
-          <p class="result-sub"><span id="perte-mois">0</span> €</p>
+          <p class="result-sub"><span class="accent-red" id="perte-mois">0</span> €</p>
         </div>
         <div>
           <p class="result-label">Par an</p>
-          <p class="result-sub result-sub--accent"><span id="perte-an">0</span> €</p>
+          <p class="result-sub"><span class="accent-red" id="perte-an">0</span> €</p>
         </div>
       </div>
 
-      <p class="result-note">C'est ce que tu pourrais garder en développant ta clientèle directe, en dehors des plateformes.</p>
+      <p class="result-note">Cet argent part en commissions. En direct, il reste dans ta poche.</p>
 
-      <a id="whatsapp-cta" class="btn-primary btn-block btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+      <a id="whatsapp-cta" class="btn-primary btn-block" href="#" target="_blank" rel="noopener noreferrer">
         Discuter sur WhatsApp
       </a>
       <p class="disclaimer">Estimation basée sur tes chiffres, donnée à titre indicatif.</p>
@@ -72,32 +90,37 @@
   </section>
 
   <section class="why">
-    <h2>Pourquoi Driverise</h2>
-    <ul class="why-list">
-      <li>
-        <span class="why-title">100% spécialisé transport privé</span>
-        <span class="why-text">On ne travaille qu'avec des chauffeurs, taxis et centrales. On connaît ton marché, pas la théorie marketing.</span>
-      </li>
-      <li>
-        <span class="why-title">Un site qui t'appartient</span>
-        <span class="why-text">Pas un abonnement à vie ni un site loué chez une agence généraliste. Ton site, ta propriété.</span>
-      </li>
-      <li>
-        <span class="why-title">En ligne en 5 à 10 jours</span>
-        <span class="why-text">Un système d'acquisition qui tourne rapidement, pas des mois de production.</span>
-      </li>
-    </ul>
+    <div class="container">
+      <h2>Pourquoi <span class="accent">Driverise</span></h2>
+    </div>
+    <img src="assets/contact-cta-cockpit.png" alt="" class="why-image">
+    <div class="container">
+      <ul class="why-list">
+        <li>
+          <span class="why-title">100% transport privé</span>
+          <span class="why-text">On ne fait que ça : VTC, taxis, chauffeurs privés. Pas de restaurants, pas de coiffeurs.</span>
+        </li>
+        <li>
+          <span class="why-title">Ton site t'appartient</span>
+          <span class="why-text">Pas de location, pas d'abonnement piège. Le site est à toi, point.</span>
+        </li>
+        <li>
+          <span class="why-title">En ligne en 5 à 10 jours</span>
+          <span class="why-text">Pas trois mois de projet. Tu envoies tes infos, ton site sort dans la semaine.</span>
+        </li>
+      </ul>
+    </div>
   </section>
 
-  <section class="final-cta">
-    <h2>Arrête de travailler pour Uber. Travaille pour toi.</h2>
-    <a class="btn-primary btn-whatsapp" href="https://wa.me/33759949984?text=Bonjour%2C%20j%27ai%20fait%20le%20calcul%20sur%20le%20site%20et%20je%20veux%20en%20savoir%20plus%20sur%20Driverise." target="_blank" rel="noopener noreferrer">
+  <section class="final-cta container">
+    <h2>Arrête de travailler pour <span class="accent-red">Uber</span>. Travaille pour toi.</h2>
+    <a class="btn-primary" href="https://wa.me/33759949984?text=Bonjour%2C%20j%27ai%20fait%20le%20calcul%20sur%20le%20site%20et%20je%20veux%20en%20savoir%20plus%20sur%20Driverise." target="_blank" rel="noopener noreferrer">
       Discuter sur WhatsApp
     </a>
   </section>
 
-  <footer class="footer">
-    <p>Driverise — Studio digital transport privé · <a href="https://driverise.fr">driverise.fr</a></p>
+  <footer class="footer container">
+    <p>Driverise — L'agence des chauffeurs indépendants · <a href="https://driverise.fr">driverise.fr</a></p>
   </footer>
 
 </main>

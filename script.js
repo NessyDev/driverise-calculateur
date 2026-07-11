@@ -1,29 +1,34 @@
+const prixInput = document.getElementById('prix');
+const netInput = document.getElementById('net');
 const coursesInput = document.getElementById('courses');
-const tarifInput = document.getElementById('tarif');
-const commissionInput = document.getElementById('commission');
-const commissionValue = document.getElementById('commission-value');
 const calculerBtn = document.getElementById('calculer');
+const errorMessage = document.getElementById('error-message');
 const resultCard = document.getElementById('result');
 const whatsappCta = document.getElementById('whatsapp-cta');
 
-const formatEuro = (value) =>
-  Math.round(value).toLocaleString('fr-FR');
-
-commissionInput.addEventListener('input', () => {
-  commissionValue.textContent = commissionInput.value;
-});
+const formatEuro = (value) => Math.round(value).toLocaleString('fr-FR');
 
 function calculer() {
-  const courses = Math.max(0, Number(coursesInput.value) || 0);
-  const tarif = Math.max(0, Number(tarifInput.value) || 0);
-  const commissionPct = Math.max(0, Number(commissionInput.value) || 0) / 100;
+  const prix = Number(prixInput.value);
+  const net = Number(netInput.value);
+  const courses = Number(coursesInput.value);
 
-  const revenuHebdo = courses * tarif;
-  const perteHebdo = revenuHebdo * commissionPct;
-  const perteMois = perteHebdo * 4.33;
-  const perteAn = perteHebdo * 52;
+  if (!(prix > 0) || !(net >= 0) || net > prix || !(courses > 0)) {
+    errorMessage.hidden = false;
+    resultCard.hidden = true;
+    return;
+  }
+  errorMessage.hidden = true;
 
-  document.getElementById('perte-hebdo').textContent = formatEuro(perteHebdo);
+  const perteCourse = prix - net;
+  const pertePct = (perteCourse / prix) * 100;
+  const perteSemaine = perteCourse * courses;
+  const perteMois = perteSemaine * 52 / 12;
+  const perteAn = perteSemaine * 52;
+
+  document.getElementById('perte-course').textContent = formatEuro(perteCourse);
+  document.getElementById('perte-pct').textContent = Math.round(pertePct);
+  document.getElementById('perte-semaine').textContent = formatEuro(perteSemaine);
   document.getElementById('perte-mois').textContent = formatEuro(perteMois);
   document.getElementById('perte-an').textContent = formatEuro(perteAn);
 
